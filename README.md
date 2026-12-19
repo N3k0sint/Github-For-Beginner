@@ -4,6 +4,16 @@ Welcome! If you're new to version control and GitHub, you're in the right place.
 
 ---
 
+## 🧠 How Git Actually Works: The 3 Stages
+
+Before memorizing commands, understand where your files live in Git:
+
+```text
+[ Working Directory ]  ──(git add)──▶  [ Staging Area ]  ──(git commit)──▶  [ Local Repo ]  ──(git push)──▶  [ GitHub ]
+  (Your edits)                          (Ready to save)                      (Saved history)                  (Cloud)
+```
+
+---
 ## 🛠️ Installation & Setup
 
 Before you can use GitHub on your laptop, you need to install **Git** (the engine that runs GitHub).
@@ -81,6 +91,185 @@ Here are the "Big Five" commands you'll use 90% of the time.
 ### 🌿 Working with Branches
 * **Create & Switch:** `git checkout -b feature-name`
 * **Go back to Main:** `git checkout main`
+
+---
+
+## 📖 Complete Git Command Cheat Sheet
+
+A practical reference of everyday Git commands for managing files, inspecting history, comparing changes, branching, and undoing mistakes.
+
+---
+
+### 📁 1. Creating & Managing Files (CLI + Git)
+| Command | Description |
+| :--- | :--- |
+| `touch <file>` | Creates a new empty file (macOS/Linux/Git Bash). |
+| `echo "text" > <file>` | Creates a file and writes text into it. |
+| `git add <file>` | Stages a specific file for the next commit. |
+| `git add .` | Stages all new, modified, and deleted files in the directory. |
+| `git rm <file>` | Deletes a file from your folder and stages the deletion. |
+| `git mv <old> <new>` | Renames or moves a file and stages the change. |
+
+---
+
+### 🔍 2. Checking Status & History
+| Command | Description |
+| :--- | :--- |
+| `git status` | Shows modified, staged, and untracked files, plus your current branch. |
+| `git log` | Displays the full commit history (hash, author, date, message). |
+| `git log --oneline` | Shows a compact, one-line summary of each commit. |
+| `git log -n 5` | Limits the log output to the last 5 commits. |
+| `git log --stat` | Shows which files were changed and how many lines were added/removed. |
+| `git log --graph --oneline --all` | Visualizes your branch and merge history as a text graph. |
+| `git show <commit-hash>` | Displays the exact metadata and code changes of a specific commit. |
+| `git annotate <file>` | Shows who last modified each line of a file and in which commit (alias: `git blame`). |
+
+---
+
+### ⚖️ 3. Comparing Changes (`git diff`)
+| Command | Description |
+| :--- | :--- |
+| `git diff` | Shows unstaged changes (working directory vs. staging area). |
+| `git diff --staged` | Shows staged changes ready to be committed (staging area vs. last commit). |
+| `git diff <file>` | Shows unstaged changes for one specific file. |
+| `git diff HEAD~1 HEAD` | Compares the second-to-last commit (`HEAD~1`) with the latest commit (`HEAD`). |
+| `git diff <branch1>..<branch2>` | Compares the differences between two branches. |
+
+---
+
+### 🌿 4. Branching & Merging
+| Command | Description |
+| :--- | :--- |
+| `git branch` | Lists all local branches (the `*` marks your current branch). |
+| `git branch -a` | Lists both local and remote branches. |
+| `git branch <name>` | Creates a new branch without switching to it. |
+| `git checkout <name>` | Switches to an existing branch (classic command). |
+| `git checkout -b <name>` | Creates a new branch and switches to it immediately. |
+| `git switch <name>` | Modern command to switch to an existing branch. |
+| `git switch -c <name>` | Modern command to create and switch to a new branch. |
+| `git branch -m <new-name>` | Renames your currently active branch. |
+| `git branch -m <old-name> <new-name>` | Renames a different local branch without switching to it. |
+| `git merge <branch>` | Merges the specified branch into your currently active branch. |
+| `git branch -d <name>` | Safely deletes a local branch that has already been merged. |
+| `git branch -D <name>` | Force-deletes a local branch even if it has unmerged changes. |
+| `git push origin -u <new-name>` | Pushes the renamed branch to GitHub and sets it as the new upstream. |
+| `git push origin --delete <old-name>` | Deletes the old branch name from GitHub after renaming. |
+
+---
+
+### ⏪ 5. Undoing Changes & Stashing
+| Command | Description |
+| :--- | :--- |
+| `git restore <file>` | Discards unstaged changes in a file (reverts to last commit). |
+| `git restore --staged <file>` | Unstages a file while keeping your edits intact (classic: `git reset HEAD <file>`). |
+| `git revert <commit-hash>` | Safely undoes a past commit by creating a brand-new opposite commit. |
+| `git reset --soft HEAD~1` | Undoes the last commit but keeps all changes staged. |
+| `git reset --hard HEAD~1` | Completely erases the last commit and all local changes (use with caution). |
+| `git clean -n` | Dry run: previews which untracked files would be deleted. |
+| `git clean -f` | Permanently deletes untracked files from your working directory. |
+| `git stash` | Temporarily saves uncommitted changes so you can switch branches cleanly. |
+| `git stash list` | Lists all saved stashes. |
+| `git stash pop` | Re-applies your most recent stash and removes it from the stash list. |
+
+---
+
+### 🌐 6. Working with Remotes
+| Command | Description |
+| :--- | :--- |
+| `git remote -v` | Lists all connected remote repository URLs (e.g., `origin`). |
+| `git fetch origin` | Downloads remote updates without modifying your local files. |
+| `git pull origin main` | Fetches and merges the latest changes from the remote `main` branch. |
+| `git push origin <branch>` | Uploads your local branch commits to GitHub. |
+
+---
+
+## ⚙️ Git Configuration & Shortcuts (Aliases)
+
+DataCamp covers three config levels: `--local` (one repo), `--global` (your user account), and `--system` (whole machine).
+
+| Command | Description |
+| :--- | :--- |
+| `git config --list` | Shows all your active Git settings (name, email, defaults). |
+| `git config --global init.defaultBranch main` | Sets `main` as the default branch for all future repos. |
+| `git config --global alias.st status` | Creates a shortcut so `git st` runs `git status`. |
+| `git config --global alias.lg "log --oneline --graph --all"` | Creates a shortcut `git lg` for a visual commit graph. |
+
+---
+
+## 🔎 Filtering Commit History (`git log`)
+
+When a project has hundreds of commits, use filters to find what you need fast:
+
+| Command | Description |
+| :--- | :--- |
+| `git log -- <file>` | Shows the commit history for one specific file. |
+| `git log --author="Name"` | Filters commits made by a specific person. |
+| `git log --since="2 weeks ago"` | Shows commits made within a specific timeframe. |
+| `git log -p -n 2` | Shows the actual code diff (`-p` = patch) for the last 2 commits. |
+
+---
+
+## 💥 How to Resolve a Merge Conflict
+
+A conflict happens when two branches edit the **same line** of the **same file**. Git will pause and mark the file like this:
+
+```text
+<<<<<<< HEAD
+Your current branch's code
+=======
+The incoming branch's code
+>>>>>>> feature-branch
+```
+
+**How to fix it:**
+1. Open the file and delete the `<<<<<<<`, `=======`, and `>>>>>>>` lines.
+2. Keep the version of the code you want (or combine both) and save the file.
+3. Stage and commit the fix:
+   ```bash
+   git add <conflicted-file>
+   git commit -m "Resolve merge conflict"
+   ```
+
+---
+
+## 🏷️ Tagging & Releases
+
+Tags mark important milestones in your project history (like software versions).
+
+| Command | Description |
+| :--- | :--- |
+| `git tag` | Lists all existing tags in the repository. |
+| `git tag -a v1.0.0 -m "First stable release"` | Creates an annotated tag with a version and message. |
+| `git push origin v1.0.0` | Pushes a specific tag to GitHub. |
+| `git push origin --tags` | Pushes all local tags to GitHub at once. |
+
+---
+
+## 🧩 Essential GitHub Features (Beyond Git)
+
+* **Issues:** Use the **Issues** tab to track bugs, tasks, and feature ideas.
+* **Auto-Close Issues via PR:** Write `Closes #12` or `Fixes #12` in your Pull Request description—GitHub will automatically close Issue #12 when the PR is merged.
+* **Sample `.gitignore`:** Create a file named `.gitignore` in your root folder to block sensitive or junk files:
+  ```text
+  .env
+  *.log
+  __pycache__/
+  node_modules/
+  .DS_Store
+  ```
+* **Quick SSH Key Setup:**
+  ```bash
+  # 1. Generate a secure Ed25519 SSH key
+  ssh-keygen -t ed25519 -C "your-email@example.com"
+
+  # 2. Copy your public key (then paste it in GitHub Settings > SSH and GPG keys)
+  cat ~/.ssh/id_ed25519.pub
+
+  # 3. Test your connection
+  ssh -T git@github.com
+  ```
+* **GitHub Pages:** Host free static websites (HTML/CSS/JS) directly from your repo via **Settings > Pages**.
+* **GitHub Actions:** Automate testing, linting, or deployments every time you push code (configured in `.github/workflows/`).
 
 ---
 
